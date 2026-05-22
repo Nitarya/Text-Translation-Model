@@ -3,7 +3,7 @@ import countries from "./data.js";
 
 const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
-const Translate = () => {
+const Translate = ({ onTranslated }) => {
   const [fromText, setFromText] = useState("");
   const [toText, setToText] = useState("");
   const [fromLang, setFromLang] = useState("en-GB");
@@ -21,6 +21,9 @@ const Translate = () => {
       );
       const data = await res.json();
       setToText(data.translatedText || "No translation found");
+      if (data.translatedText && data.translatedText !== "No translation found") {
+        onTranslated?.();
+      }
     } catch (err) {
       setToText("Error in translation");
     } finally {

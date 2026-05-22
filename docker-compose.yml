@@ -1,11 +1,21 @@
-version: "3.8"
-
 services:
+  mongo:
+    image: mongo:7
+    container_name: translation-mongo
+    ports:
+      - "27018:27017"
+    volumes:
+      - translation-mongo-data:/data/db
+
   server:
     build: ./server
     ports:
       - "5000:5000"
     container_name: translation-api
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/translation-tool
+    depends_on:
+      - mongo
 
   client:
     build: ./client
@@ -19,3 +29,6 @@ services:
       - REACT_APP_API_URL=http://localhost:5000
       - WDS_SOCKET_PORT=0
       - HOST=0.0.0.0
+
+volumes:
+  translation-mongo-data:
